@@ -100,43 +100,36 @@
   {
     "objectID": "pages/project/index.html",
     "href": "pages/project/index.html",
-    "title": "This is the pages/project/index page title",
+    "title": "Austin Animal Center: How the Shelter’s Intakes Changed, 2014–2024",
     "section": "",
-    "text": "This is a Quarto website. This pages/project/index.qmd file could very well contain all of your plots and your entire data story if your goal is present such a story linearly. If so, you can remove teh content needed for the pages/page01.qmd file and adjust your _quarto.yml file to remove the Drop down tab from the navbar (left). If your story is linear, just be careful to arrange your headers, plots, and written content in the order they should appear."
+    "text": "How has the mix of animals coming into Austin’s shelter changed between 2014 and 2024?"
   },
   {
-    "objectID": "pages/project/index.html#this-is-a-header",
-    "href": "pages/project/index.html#this-is-a-header",
-    "title": "This is the pages/project/index page title",
-    "section": "This is a header",
-    "text": "This is a header\nWith content …\n\nAnd a sub-header\nAnd more content …\n\n\nAnd a code block"
+    "objectID": "pages/project/index.html#question",
+    "href": "pages/project/index.html#question",
+    "title": "Austin Animal Center: How the Shelter’s Intakes Changed, 2014–2024",
+    "section": "",
+    "text": "How has the mix of animals coming into Austin’s shelter changed between 2014 and 2024?"
   },
   {
-    "objectID": "pages/project/index.html#plot-header",
-    "href": "pages/project/index.html#plot-header",
-    "title": "This is the pages/project/index page title",
-    "section": "Plot Header",
-    "text": "Plot Header\n\n\n\nCaption Text"
+    "objectID": "pages/project/index.html#data",
+    "href": "pages/project/index.html#data",
+    "title": "Austin Animal Center: How the Shelter’s Intakes Changed, 2014–2024",
+    "section": "Data",
+    "text": "Data\nThis project uses the Austin Animal Center Intakes dataset from the City of Austin Open Data Portal (data.austintexas.gov). It records about 174,000 animals taken in between October 2013 and May 2025. I focus on the full calendar years 2014–2024."
   },
   {
-    "objectID": "pages/project/index.html#plot-explanation",
-    "href": "pages/project/index.html#plot-explanation",
-    "title": "This is the pages/project/index page title",
-    "section": "Plot Explanation",
-    "text": "Plot Explanation\nBlah, blah, blah …"
+    "objectID": "pages/project/index.html#what-i-found",
+    "href": "pages/project/index.html#what-i-found",
+    "title": "Austin Animal Center: How the Shelter’s Intakes Changed, 2014–2024",
+    "section": "What I found",
+    "text": "What I found\n\nFewer animals overall: total intakes fell from about 18,700 in 2014 to about 11,800 in 2024.\nCats overtook dogs: cats went from 37% to 51% of intakes, mostly because dog intakes halved.\nYounger animals: more than half of intakes are now under 1 year old, driven by a spring “kitten season.”\nWhere and why: more animals now come from unincorporated Travis County, a new “abandoned” category appeared, and euthanasia requests disappeared.\nLabeling changes: some apparent shifts, like breed and “neonatal” counts, partly reflect changes in how the shelter records animals."
   },
   {
-    "objectID": "pages/project/index.html#plot-header-1",
-    "href": "pages/project/index.html#plot-header-1",
-    "title": "This is the pages/project/index page title",
-    "section": "Plot Header",
-    "text": "Plot Header\n\n\n\nCaption Text"
-  },
-  {
-    "objectID": "pages/project/index.html#plot-explanation-1",
-    "href": "pages/project/index.html#plot-explanation-1",
-    "title": "This is the pages/project/index page title",
-    "section": "Plot Explanation",
-    "text": "Plot Explanation\nBlah, blah, blah …"
+    "objectID": "pages/project/index.html#full-analysis",
+    "href": "pages/project/index.html#full-analysis",
+    "title": "Austin Animal Center: How the Shelter’s Intakes Changed, 2014–2024",
+    "section": "Full analysis",
+    "text": "Full analysis\nSee the full analysis with all plots."
   }
 ]
