@@ -2,23 +2,51 @@
   {
     "objectID": "pages/project/page01.html",
     "href": "pages/project/page01.html",
-    "title": "This is the pages/project/page01.qmd title",
+    "title": "How has the mix of animals coming into Austin’s shelter changed, 2014–2024?",
     "section": "",
-    "text": "This is a Quarto website. This is a file for a decidated page for your website. This file is only needed if you do not build your website as a single page in pages/index.qmd"
+    "text": "This project looks at the Austin Animal Center Intakes dataset from the City of Austin Open Data Portal (data.austintexas.gov), which covers October 2013 to May 2025. I only use full calendar years, 2014–2024. The raw CSV is about 29 MB, too large for the repo. To reproduce this page, download it and save it as pages/project/data/austin_intakes.csv."
   },
   {
-    "objectID": "pages/project/page01.html#this-is-a-header",
-    "href": "pages/project/page01.html#this-is-a-header",
-    "title": "This is the pages/project/page01.qmd title",
-    "section": "This is a header",
-    "text": "This is a header\nWith content …\n\nAnd a sub-header\nAnd more content …\nalong with full URL links https://quarto.org/docs/websites or labelled Claremont McKenna College links.\n\n\nAnd a code block"
+    "objectID": "pages/project/page01.html#a.-the-overall-picture",
+    "href": "pages/project/page01.html#a.-the-overall-picture",
+    "title": "How has the mix of animals coming into Austin’s shelter changed, 2014–2024?",
+    "section": "A. The overall picture",
+    "text": "A. The overall picture\nTotal intakes fell from 18,656 in 2014 to 11,817 in 2024, with a sharp drop in 2020.\n\nCats went from 37% to 51% of intakes, and dogs from 57% to 44%. Cats first outnumbered dogs in 2023. Most of this happened because dog intakes halved (10,568 → 5,189) while cat intakes held fairly steady (6,937 → 6,047)."
   },
   {
-    "objectID": "pages/project/page01.html#plot-header",
-    "href": "pages/project/page01.html#plot-header",
-    "title": "This is the pages/project/page01.qmd title",
-    "section": "Plot Header",
-    "text": "Plot Header"
+    "objectID": "pages/project/page01.html#b.-who-the-animals-are",
+    "href": "pages/project/page01.html#b.-who-the-animals-are",
+    "title": "How has the mix of animals coming into Austin’s shelter changed, 2014–2024?",
+    "section": "B. Who the animals are",
+    "text": "B. Who the animals are\nAge: animals under 1 year rose from 44% to 53% of intakes, and adults 3+ fell from 26% to 17%. The shelter increasingly takes in babies, which fits the rise in cats.\n\nSpay/neuter: the share already fixed on arrival fell from 28% to 17%.\n\nBreeds: the exact label “Pit Bull Mix” fell from 1,374 to 337, but much of that drop comes from a labeling change in 2019, when the shelter stopped adding “Mix” to most breed labels.\n\nCounting every label that contains the breed name, pit-bull-type dogs fell from 1,705 to 996 (−42%) and chihuahua-type dogs from 1,659 to 477 (−71%). The chihuahua decline is real; the pit bull decline is smaller than the raw labels suggest.\n\nColor: this plot describes what’s typical rather than change. Black is the most common color for dogs. For cats, brown (mostly brown tabby) narrowly beats black."
+  },
+  {
+    "objectID": "pages/project/page01.html#c.-why-and-where-they-arrive",
+    "href": "pages/project/page01.html#c.-why-and-where-they-arrive",
+    "title": "How has the mix of animals coming into Austin’s shelter changed, 2014–2024?",
+    "section": "C. Why and where they arrive",
+    "text": "C. Why and where they arrive\nReason: strays stay steady at about 70%. “Abandoned” appears as a category in 2020 (3.4% by 2024), and euthanasia requests disappeared (0.6% → 0%).\n\nCondition: new labels such as Neonatal and Medical appear after 2019. “Nursing” disappears after 2021 just as “Neonatal” rises, so part of this is relabeling rather than a real change in the animals.\n\nLocation: unincorporated Travis County grew from 7% to 18% of intakes, while other cities dropped from 8% to 2%. This likely reflects suburban growth and changes in which areas the shelter serves."
+  },
+  {
+    "objectID": "pages/project/page01.html#d.-patterns-within-the-year",
+    "href": "pages/project/page01.html#d.-patterns-within-the-year",
+    "title": "How has the mix of animals coming into Austin’s shelter changed, 2014–2024?",
+    "section": "D. Patterns within the year",
+    "text": "D. Patterns within the year\nCat intakes nearly triple from winter (about 250–290 a month in January and February) to May (about 810). This is “kitten season.” Dogs stay flat at about 640–720 a month. Seasonal litters help explain why the shift toward cats also shows up as a shift toward younger animals."
+  },
+  {
+    "objectID": "pages/project/page01.html#conclusion",
+    "href": "pages/project/page01.html#conclusion",
+    "title": "How has the mix of animals coming into Austin’s shelter changed, 2014–2024?",
+    "section": "Conclusion",
+    "text": "Conclusion\nIn 2014, Austin’s shelter mostly took in adult dogs, especially chihuahua and pit bull mixes. By 2024 the mix had shifted toward cats and very young animals, driven by a halving of dog intakes and a strong spring kitten season. More animals now come from unincorporated Travis County, and a new “abandoned” category has appeared, while euthanasia requests have disappeared. Some apparent changes, like the breed and “neonatal” counts, partly reflect changes in how the shelter labels animals, so they should be read with care."
+  },
+  {
+    "objectID": "pages/project/page01.html#ai-assistance",
+    "href": "pages/project/page01.html#ai-assistance",
+    "title": "How has the mix of animals coming into Austin’s shelter changed, 2014–2024?",
+    "section": "AI Assistance",
+    "text": "AI Assistance\n\nTool used: CHATGPT\nChat link: My chat\nHow I used it: checked the numbers in my outline against the dataset; got R code for the plots; found two labeling changes in the data (breed “Mix” labels in 2019, and “Nursing” → “Neonatal”); corrected my outline (cats first outnumbered dogs in 2023, and brown tabby narrowly leads black for cats); fixed overlapping axis labels and plot ordering.\nTime to complete: about 13 hours"
   },
   {
     "objectID": "now.html",

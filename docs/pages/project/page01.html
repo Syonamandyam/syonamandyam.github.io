@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>This is the pages/project/page01.qmd title</title>
+<title>How has the mix of animals coming into Austin’s shelter changed, 2014–2024?</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -113,7 +113,7 @@ ul.task-list li input[type="checkbox"] {
     <ul class="dropdown-menu" aria-labelledby="nav-menu-project-title-wdd">    
         <li>
     <a class="dropdown-item" href="../../pages/project/page01.html">
- <span class="dropdown-text">This is the pages/project/page01.qmd title</span></a>
+ <span class="dropdown-text">How has the mix of animals coming into Austin’s shelter changed, 2014–2024?</span></a>
   </li>  
     </ul>
   </li>
@@ -156,7 +156,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">This is the pages/project/page01.qmd title</h1>
+<h1 class="title">How has the mix of animals coming into Austin’s shelter changed, 2014–2024?</h1>
 </div>
 
 
@@ -173,23 +173,54 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>This is a Quarto website. This is a file for a decidated page for your website. This file is only needed if you do not build your website as a single page in pages/index.qmd</p>
-<section id="this-is-a-header" class="level2">
-<h2 class="anchored" data-anchor-id="this-is-a-header">This is a header</h2>
-<p>With content …</p>
-<section id="and-a-sub-header" class="level3">
-<h3 class="anchored" data-anchor-id="and-a-sub-header">And a sub-header</h3>
-<p>And more content …</p>
-<p>along with full URL links <a href="https://quarto.org/docs/websites" class="uri">https://quarto.org/docs/websites</a> or labelled <a href="https://cmc.edu">Claremont McKenna College</a> links.</p>
+<p>This project looks at the <strong>Austin Animal Center Intakes</strong> dataset from the City of Austin Open Data Portal (data.austintexas.gov), which covers October 2013 to May 2025. I only use full calendar years, 2014–2024. The raw CSV is about 29 MB, too large for the repo. To reproduce this page, download it and save it as <code>pages/project/data/austin_intakes.csv</code>.</p>
+<section id="a.-the-overall-picture" class="level2">
+<h2 class="anchored" data-anchor-id="a.-the-overall-picture">A. The overall picture</h2>
+<p>Total intakes fell from <strong>18,656 in 2014 to 11,817 in 2024</strong>, with a sharp drop in 2020.</p>
+<p><img src="../../pages/project/figs/plot-01-total-intakes.png" class="img-fluid" style="width:80.0%" alt="Line chart of total shelter intakes per year from 2014 to 2024. Intakes stay between about 17,000 and 19,700 until 2019, drop to about 9,600 in 2020, and recover to about 11,000 to 12,000 through 2024."></p>
+<p>Cats went from <strong>37% to 51%</strong> of intakes, and dogs from <strong>57% to 44%</strong>. Cats first outnumbered dogs in <strong>2023</strong>. Most of this happened because dog intakes halved (10,568 → 5,189) while cat intakes held fairly steady (6,937 → 6,047).</p>
+<p><img src="../../pages/project/figs/plot-02-species-share.png" class="img-fluid" style="width:80.0%" alt="Stacked bar chart of the share of intakes that are cats, dogs, and other animals each year. The cat share grows from about 37 percent in 2014 to about 51 percent in 2024, while the dog share shrinks from about 57 percent to 44 percent."></p>
+<p><img src="../../pages/project/figs/plot-02b-cat-dog-counts.png" class="img-fluid" style="width:80.0%" alt="Line chart of cat and dog intake counts per year. Dog intakes fall from about 10,500 in 2014 to about 5,200 in 2024. Cat intakes move between about 3,500 and 7,900 and end near 6,000. The cat line crosses above the dog line in 2023."></p>
 </section>
-<section id="and-a-code-block" class="level3">
-<h3 class="anchored" data-anchor-id="and-a-code-block">And a code block</h3>
-<!-- SAVE PLOT AS PNG -->
+<section id="b.-who-the-animals-are" class="level2">
+<h2 class="anchored" data-anchor-id="b.-who-the-animals-are">B. Who the animals are</h2>
+<p><strong>Age:</strong> animals under 1 year rose from <strong>44% to 53%</strong> of intakes, and adults 3+ fell from <strong>26% to 17%</strong>. The shelter increasingly takes in babies, which fits the rise in cats.</p>
+<p><img src="../../pages/project/figs/plot-05-age-groups.png" class="img-fluid" style="width:80.0%" alt="Line chart of the share of intakes in three age groups. Animals under 1 year rise from about 44 percent to 53 percent, 1 to 3 years stays near 30 percent, and 3 years and older falls from about 26 percent to 17 percent."></p>
+<p><strong>Spay/neuter:</strong> the share already fixed on arrival fell from <strong>28% to 17%</strong>.</p>
+<p><img src="../../pages/project/figs/plot-06-fixed-on-arrival.png" class="img-fluid" style="width:80.0%" alt="Line chart of the share of intakes already spayed or neutered on arrival. It holds near 28 to 31 percent from 2014 to 2018, then falls to about 17 percent by 2024."></p>
+<p><strong>Breeds:</strong> the exact label “Pit Bull Mix” fell from 1,374 to 337, but much of that drop comes from a <strong>labeling change in 2019</strong>, when the shelter stopped adding “Mix” to most breed labels.</p>
+<p><img src="../../pages/project/figs/plot-07a-breed-labels.png" class="img-fluid" style="width:80.0%" alt="Line chart of the share of cat and dog breed labels that contain Mix or a slash. It stays near 95 percent from 2014 to 2018, then drops to about 55 percent in 2019 and about 30 percent by 2024. A dashed line marks the change."></p>
+<p>Counting every label that contains the breed name, pit-bull-type dogs fell from 1,705 to 996 (−42%) and chihuahua-type dogs from 1,659 to 477 (−71%). The chihuahua decline is real; the pit bull decline is smaller than the raw labels suggest.</p>
+<p><img src="../../pages/project/figs/plot-07b-breed-groups.png" class="img-fluid" style="width:80.0%" alt="Line chart of yearly dog intakes for four breed groups, counting any label containing the breed name. Chihuahua-type dogs fall from about 1,650 to under 500. Pit-bull-type dogs fall from about 1,700 to about 1,000. Labrador and German Shepherd types also decline after 2019."></p>
+<p><strong>Color:</strong> this plot describes what’s typical rather than change. Black is the most common color for dogs. For cats, brown (mostly brown tabby) narrowly beats black.</p>
+<p><img src="../../pages/project/figs/plot-08-colors.png" class="img-fluid" style="width:80.0%" alt="Two horizontal bar charts of the six most common primary coat colors from 2014 to 2024. For cats, brown narrowly leads black, followed by blue, orange, white, and tortie. For dogs, black leads, followed by brown, white, tan, blue, and red."></p>
 </section>
+<section id="c.-why-and-where-they-arrive" class="level2">
+<h2 class="anchored" data-anchor-id="c.-why-and-where-they-arrive">C. Why and where they arrive</h2>
+<p><strong>Reason:</strong> strays stay steady at about <strong>70%</strong>. “Abandoned” appears as a category in 2020 (3.4% by 2024), and euthanasia requests disappeared (0.6% → 0%).</p>
+<p><img src="../../pages/project/figs/plot-03-intake-type.png" class="img-fluid" style="width:80.0%" alt="Stacked bar chart of the share of intakes by intake type each year. Strays make up about 70 percent every year, owner surrenders about 18 percent, with smaller shares for public assist and wildlife. An abandoned category appears from 2020, and euthanasia requests disappear."></p>
+<p><strong>Condition:</strong> new labels such as Neonatal and Medical appear after 2019. “Nursing” disappears after 2021 just as “Neonatal” rises, so part of this is relabeling rather than a real change in the animals.</p>
+<p><img src="../../pages/project/figs/plot-04-condition.png" class="img-fluid" style="width:80.0%" alt="Line chart of the share of intakes by condition, not counting Normal. Injured and Sick rise after 2019. Nursing runs from 2014 and ends after 2021, while Neonatal starts in 2020 and climbs to about 5 percent by 2024. Medical appears after 2019."></p>
+<p><strong>Location:</strong> unincorporated Travis County grew from <strong>7% to 18%</strong> of intakes, while other cities dropped from <strong>8% to 2%</strong>. This likely reflects suburban growth and changes in which areas the shelter serves.</p>
+<p><img src="../../pages/project/figs/plot-10-location.png" class="img-fluid" style="width:80.0%" alt="Line chart of the share of intakes found outside the City of Austin. Unincorporated Travis County rises from about 7 percent in 2014 to a peak near 21 percent in 2023 and about 18 percent in 2024. Other cities fall from about 8 percent to about 2 percent."></p>
 </section>
-<section id="plot-header" class="level2">
-<h2 class="anchored" data-anchor-id="plot-header">Plot Header</h2>
-<p><img src="../../pages/project/figs/mpg-by-wt-for-cyl.png" class="img-fluid" style="width:80.0%" alt="This is alt-text for describing the plot for screen readers ..."></p>
+<section id="d.-patterns-within-the-year" class="level2">
+<h2 class="anchored" data-anchor-id="d.-patterns-within-the-year">D. Patterns within the year</h2>
+<p>Cat intakes nearly triple from winter (about <strong>250–290 a month</strong> in January and February) to May (about <strong>810</strong>). This is “kitten season.” Dogs stay flat at about <strong>640–720 a month</strong>. Seasonal litters help explain why the shift toward cats also shows up as a shift toward younger animals.</p>
+<p><img src="../../pages/project/figs/plot-09-kitten-season.png" class="img-fluid" style="width:80.0%" alt="Line chart of average monthly intakes for cats and dogs from 2014 to 2024. Dogs stay between about 640 and 720 per month all year. Cats rise from about 250 in February to a peak of about 810 in May, then fall back to about 310 by December."></p>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>In 2014, Austin’s shelter mostly took in adult dogs, especially chihuahua and pit bull mixes. By 2024 the mix had shifted toward cats and very young animals, driven by a halving of dog intakes and a strong spring kitten season. More animals now come from unincorporated Travis County, and a new “abandoned” category has appeared, while euthanasia requests have disappeared. Some apparent changes, like the breed and “neonatal” counts, partly reflect changes in how the shelter labels animals, so they should be read with care.</p>
+</section>
+<section id="ai-assistance" class="level2">
+<h2 class="anchored" data-anchor-id="ai-assistance">AI Assistance</h2>
+<ul>
+<li><strong>Tool used:</strong> CHATGPT</li>
+<li><strong>Chat link:</strong> <a href="https://chatgpt.com/share/6b0d177d-e3ac-83e8-a774-9d73fc83a5ee">My chat</a></li>
+<li><strong>How I used it:</strong> checked the numbers in my outline against the dataset; got R code for the plots; found two labeling changes in the data (breed “Mix” labels in 2019, and “Nursing” → “Neonatal”); corrected my outline (cats first outnumbered dogs in 2023, and brown tabby narrowly leads black for cats); fixed overlapping axis labels and plot ordering.</li>
+<li><strong>Time to complete:</strong> about 13 hours</li>
+</ul>
 
 
 </section>
