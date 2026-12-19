@@ -1,34 +1,27 @@
 ---
-title: "My Name"       # the title of the index page
+title: "Syona Mandyam"
 about:
-  # template types
-  #template: jolla
   template: trestles
-  #template: broadside
-  # image details
   image: files/profile-pic.jpg
-  image-width: 20em            # to adjust size
-  image-shape: round           # to make round
-  
-  links:
-    # add others
-    - icon: linkedin
-      href: https://www.linkedin.com/school/claremont-mckenna-college/posts/?feedView=all
-    - icon: twitter-x
-      href: https://x.com/CMCnews
+  image-width: 20em
+  image-shape: round
 
+  links:
+    - icon: github
+      href: https://github.com/Syonamandyam
 ---
 
-I am a ... blah blah
+I'm an economics major with a data science minor at Claremont McKenna College, interested in sports business, marketing and using data to understand how people and markets behave. I'm a student-athlete and I'm writing my senior thesis on whether international NBA players are undervalued relative to domestic players.
 
 ## Education
 
-Institution | City, State
-B.A in Degree | start - finish
+Claremont McKenna College | Claremont, CA  
+B.A. in Economics, Minor in Data Science | Expected May 2027
 
 ## Experience
 
-Organization A | Title | start - finish
+RacePoint Global | Public Relations Intern | Jun 2026 - Aug 2026
 
-Organization b | Title | start - finish
+Pigybak | Marketing Intern | May 2025 - Aug 2025
 
+Virtual Repetitions | Product Management Intern | May 2025 - Aug 2025

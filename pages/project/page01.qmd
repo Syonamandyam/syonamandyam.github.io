@@ -2,30 +2,50 @@
 title: "How has the mix of animals coming into Austin's shelter changed, 2014–2024?"
 ---
 
-This project looks at the **Austin Animal Center Intakes** dataset from the City of Austin Open Data Portal (data.austintexas.gov), which covers October 2013 to May 2025. I only use full calendar years, 2014–2024. The raw CSV is about 29 MB, too large for the repo. To reproduce this page, download it and save it as `pages/project/data/austin_intakes.csv`.
+I was born and raised in Austin, Texas and have a rescue dog from Austin Pets Alive, a local animal shelter. Every year, thousands of animals arrive at the Austin Animal Center, the city's municipal shelter. The state of the kinds of animals coming through its doors reflects what's happening in the city around it. The question that I am trying to answer with this analysis is how has the mix of animals entering Austin's shelter changed between 2014 and 2024? The answer is important to shelter staff, rescue partners and  residents. The species, ages and origins of incoming animals change the space and resources the shelter needs to provide beneficial care to the animals. The analysis uses the City of Austin's open Austin Animal Center Intakes data, covering every full year from 2014 through 2024. The visualizations below follow the change over time in species, age, spay/neuter status and where animals come from, and they also point out areas where changes in how the data was recorded can be misleading. The biggest change is that total intakes fell from about 18,600 to about 11,800, while cats went from just over a third of intakes to about half, overtaking dogs for the first time in 2023.
 
 ```{r, loading-libraries-and-functions}
 #| message: false
 #| warning: false
 #| include: false
 
-# libraries
+# libraries and functions
 library(here)
 library(tidyverse)
 library(scales)
 source(here("pages", "project", "src", "functions", "save_plot_as_png.R"))
 
-# shared colors, axis breaks, and theme
-pal_species <- c(Cat = "#E08A2E", Dog = "#3B6EA8", Other = "grey65")
-year_breaks <- seq(2014, 2024, 2)
-theme_set(theme_minimal(base_size = 12) +
-            theme(panel.grid.minor = element_blank(),
-                  plot.title.position = "plot"))
+# Colorblind-safe colors (Okabe-Ito): orange highlights the subject,
+# grays give context
+col_cat     <- "#E69F00"   # orange
+col_dog     <- "grey40"
+col_other   <- "grey75"
+col_accent  <- "#D55E00"   # vermillion, for new or changed categories
+col_accent2 <- "#0072B2"   # blue
+pal_species <- c(Cat = col_cat, Dog = col_dog, Other = col_other)
+pal_years   <- c("2014" = "grey60", "2024" = col_cat)
 
-# helper: share of each category within a year
+year_breaks <- seq(2014, 2024, 2)
+src_caption <- "Source: City of Austin Open Data Portal, Austin Animal Center Intakes (2014-2024)"
+
+theme_set(
+  theme_minimal(base_size = 12) +
+    theme(
+      panel.grid.minor      = element_blank(),
+      plot.title.position   = "plot",
+      plot.title            = element_text(face = "bold"),
+      plot.subtitle         = element_text(colour = "grey30"),
+      plot.caption          = element_text(size = 9, colour = "grey45", hjust = 0),
+      plot.caption.position = "plot",
+      legend.position       = "top"
+    )
+)
+
+# helper: share of each category within a year (missing categories = 0)
 share_by_year <- function(df, var) {
   df %>%
     count(year, {{ var }}) %>%
+    complete(year, {{ var }}, fill = list(n = 0)) %>%
     group_by(year) %>%
     mutate(share = n / sum(n)) %>%
     ungroup()
@@ -44,9 +64,7 @@ source(here("pages", "project", "src", "data", "data_cleaning.R"))
 intakes <- readRDS(here("pages", "project", "data", "cleaned", "intakes_cleaned.Rds"))
 ```
 
-## A. The overall picture
-
-Total intakes fell from **18,656 in 2014 to 11,817 in 2024**, with a sharp drop in 2020.
+## The overall picture
 
 ```{r, plot-01-total-intakes}
 #| message: false
@@ -58,20 +76,23 @@ totals <- intakes %>% count(year, name = "intakes")
 p <- ggplot(totals, aes(year, intakes)) +
   geom_line(linewidth = 1, colour = "grey30") +
   geom_point(size = 2.5, colour = "grey30") +
+  geom_point(data = filter(totals, year == 2020), size = 3.5, colour = col_accent) +
+  geom_text(data = filter(totals, year %in% c(2014, 2024)),
+            aes(label = comma(intakes)), vjust = -1.2, size = 3.5) +
   annotate("text", x = 2020, y = totals$intakes[totals$year == 2020],
-           label = "2020: COVID-19", vjust = 2, size = 3.5) +
+           label = "2020: COVID-19", vjust = 2, size = 3.5, colour = col_accent) +
   scale_x_continuous(breaks = year_breaks) +
   scale_y_continuous(labels = comma, limits = c(0, NA)) +
-  labs(title = "Total intakes fell by more than a third",
-       subtitle = "Animals taken in per year, Austin Animal Center",
-       x = NULL, y = "Intakes")
+  labs(title = "Total animal intakes per year, 2014-2024",
+       subtitle = "Austin Animal Center",
+       x = NULL, y = "Intakes", caption = src_caption)
 
 save_plot_as_png(plot = p, file_name = "plot-01-total-intakes.png")
 ```
 
-![](/pages/project/figs/plot-01-total-intakes.png){width=80% fig-alt="Line chart of total shelter intakes per year from 2014 to 2024. Intakes stay between about 17,000 and 19,700 until 2019, drop to about 9,600 in 2020, and recover to about 11,000 to 12,000 through 2024."}
+![](/pages/project/figs/plot-01-total-intakes.png){width=80% fig-alt="Line chart of total animal intakes per year at the Austin Animal Center, falling from 18,656 in 2014 to 11,817 in 2024, with 2020 highlighted as the COVID-19 year."}
 
-Cats went from **37% to 51%** of intakes, and dogs from **57% to 44%**. Cats first outnumbered dogs in **2023**. Most of this happened because dog intakes halved (10,568 → 5,189) while cat intakes held fairly steady (6,937 → 6,047).
+Total intakes at the Austin Animal Center fell from 18,656 animals in 2014 to 11,817 in 2024, which is a drop of roughly 37%. Intakes actually peaked in 2019 at nearly 20,000, then dropped sharply in 2020, the first year of the COVID-19 pandemic. 2020 is highlighted because it stands out as a unique year for shelters everywhere. A smaller flow of animals in this year changes everything else, since the share of each kind of animal is a share of a shrinking total.
 
 ```{r, plot-02-species-share}
 #| message: false
@@ -81,43 +102,54 @@ Cats went from **37% to 51%** of intakes, and dogs from **57% to 44%**. Cats fir
 p <- intakes %>%
   share_by_year(species) %>%
   ggplot(aes(year, share, fill = species)) +
-  geom_col(width = 0.8) +
+  geom_area(colour = "white", linewidth = 0.3) +
   scale_fill_manual(values = pal_species) +
-  scale_x_continuous(breaks = year_breaks) +
-  scale_y_continuous(labels = percent) +
-  labs(title = "Cats overtook dogs as the largest group",
-       subtitle = "Share of intakes by species",
-       x = NULL, y = NULL, fill = NULL)
+  scale_x_continuous(breaks = year_breaks, expand = c(0, 0)) +
+  scale_y_continuous(labels = percent, expand = c(0, 0)) +
+  labs(title = "Share of intakes by species, 2014-2024",
+       x = NULL, y = NULL, fill = NULL, caption = src_caption)
 
 save_plot_as_png(plot = p, file_name = "plot-02-species-share.png")
 ```
 
-![](/pages/project/figs/plot-02-species-share.png){width=80% fig-alt="Stacked bar chart of the share of intakes that are cats, dogs, and other animals each year. The cat share grows from about 37 percent in 2014 to about 51 percent in 2024, while the dog share shrinks from about 57 percent to 44 percent."}
+![](/pages/project/figs/plot-02-species-share.png){width=80% fig-alt="Stacked area chart of the share of intakes that are cats, dogs and other animals each year; the cat share grows from 37% to 51% while the dog share shrinks from 57% to 44%."}
+
+Each band shows what fraction of incoming animals were dogs, cats or other animals (like wildlife and small pets). Dogs made up 57% of intakes in 2014 but only 44% in 2024, while cats grew from 37% to 51%. The cat and dog bands meet in 2023, the first year cats outnumbered dogs. The "Other" group stayed small throughout, at roughly 5-6%.
 
 ```{r, plot-02b-cat-dog-counts}
 #| message: false
 #| warning: false
 #| include: false
 
-p <- intakes %>%
-  filter(species != "Other") %>%
-  count(year, species) %>%
-  ggplot(aes(year, n, colour = species)) +
-  geom_line(linewidth = 1) + geom_point(size = 2) +
-  scale_colour_manual(values = pal_species) +
-  scale_x_continuous(breaks = year_breaks) +
-  scale_y_continuous(labels = comma, limits = c(0, NA)) +
-  labs(title = "Dog intakes halved; cat intakes held steady",
-       x = NULL, y = "Intakes", colour = NULL)
+dumb_species <- intakes %>%
+  filter(species != "Other", year %in% c(2014, 2024)) %>%
+  count(species, year)
+
+dumb_species_wide <- dumb_species %>%
+  pivot_wider(names_from = year, values_from = n, names_prefix = "y")
+
+p <- ggplot() +
+  geom_segment(data = dumb_species_wide,
+               aes(x = y2014, xend = y2024, y = species, yend = species),
+               colour = "grey85", linewidth = 2.5) +
+  geom_point(data = dumb_species,
+             aes(x = n, y = species, colour = factor(year)), size = 5) +
+  geom_text(data = dumb_species,
+            aes(x = n, y = species, label = comma(n), colour = factor(year)),
+            vjust = -1.4, size = 3.5, show.legend = FALSE) +
+  scale_colour_manual(values = pal_years) +
+  scale_x_continuous(labels = comma, limits = c(0, NA)) +
+  labs(title = "Cat and dog intakes, 2014 vs 2024",
+       x = "Intakes", y = NULL, colour = NULL, caption = src_caption)
 
 save_plot_as_png(plot = p, file_name = "plot-02b-cat-dog-counts.png")
 ```
 
-![](/pages/project/figs/plot-02b-cat-dog-counts.png){width=80% fig-alt="Line chart of cat and dog intake counts per year. Dog intakes fall from about 10,500 in 2014 to about 5,200 in 2024. Cat intakes move between about 3,500 and 7,900 and end near 6,000. The cat line crosses above the dog line in 2023."}
+![](/pages/project/figs/plot-02b-cat-dog-counts.png){width=80% fig-alt="Dumbbell chart comparing cat and dog intake counts in 2014 and 2024; dog intakes drop by about half while cat intakes fall only slightly."}
 
-## B. Who the animals are
+This chart switches from shares to raw counts for 2014 and 2024. Dog intakes fell from 10,568 to 5,189, cutting them about in half. Cat intakes declined from 6,937 to 6,047. So cats gained share mostly because dog intakes dropped, not because more cats were arriving.
 
-**Age:** animals under 1 year rose from **44% to 53%** of intakes, and adults 3+ fell from **26% to 17%**. The shelter increasingly takes in babies, which fits the rise in cats.
+## Who the animals are
 
 ```{r, plot-05-age-groups}
 #| message: false
@@ -126,82 +158,91 @@ save_plot_as_png(plot = p, file_name = "plot-02b-cat-dog-counts.png")
 
 p <- intakes %>%
   filter(!is.na(age_yrs)) %>%
-  share_by_year(age_group) %>%
-  ggplot(aes(year, share, colour = age_group)) +
-  geom_line(linewidth = 1) + geom_point(size = 2) +
-  scale_colour_manual(values = c("Under 1" = "#E08A2E",
-                                 "1-3 years" = "grey55",
-                                 "3+ years" = "#3B6EA8")) +
-  scale_x_continuous(breaks = year_breaks) +
-  scale_y_continuous(labels = percent, limits = c(0, NA)) +
-  labs(title = "More babies, fewer adults",
-       subtitle = "Share of intakes by age group",
-       x = NULL, y = NULL, colour = NULL)
+  count(year, age_group) %>%
+  ggplot(aes(factor(year), n, fill = age_group)) +
+  geom_col(position = "fill", width = 0.8) +
+  scale_fill_manual(values = c("Under 1"   = col_cat,
+                               "1-3 years" = "grey75",
+                               "3+ years"  = "grey45")) +
+  scale_x_discrete(breaks = as.character(year_breaks)) +
+  scale_y_continuous(labels = percent) +
+  labs(title = "Age at intake, 2014-2024",
+       subtitle = "Share of intakes in each age group",
+       x = NULL, y = NULL, fill = NULL, caption = src_caption)
 
 save_plot_as_png(plot = p, file_name = "plot-05-age-groups.png")
 ```
 
-![](/pages/project/figs/plot-05-age-groups.png){width=80% fig-alt="Line chart of the share of intakes in three age groups. Animals under 1 year rise from about 44 percent to 53 percent, 1 to 3 years stays near 30 percent, and 3 years and older falls from about 26 percent to 17 percent."}
+![](/pages/project/figs/plot-05-age-groups.png){width=80% fig-alt="Stacked bar chart of the age mix of incoming animals each year; the orange under-1-year group grows from 44% to 53% of intakes."}
 
-**Spay/neuter:** the share already fixed on arrival fell from **28% to 17%**.
+Animals were sorted into three age groups at intake: under 1 year, 1 to 3 years, and 3 or more years. Animals under one year old grew from 44% of intakes in 2014 to 53% in 2024, so by the end of the period they were the majority. This likely reflects the growing share of cats, since kittens make up a large part of cat intakes.
 
 ```{r, plot-06-fixed-on-arrival}
 #| message: false
 #| warning: false
 #| include: false
 
-p <- intakes %>%
+# share already spayed/neutered, with a 95% confidence interval
+fixed_by_year <- intakes %>%
   filter(!is.na(fixed)) %>%
   group_by(year) %>%
-  summarise(pct_fixed = mean(fixed)) %>%
-  ggplot(aes(year, pct_fixed)) +
-  geom_line(linewidth = 1, colour = "grey30") +
-  geom_point(size = 2.5, colour = "grey30") +
+  summarise(n = n(), pct = mean(fixed)) %>%
+  mutate(se    = sqrt(pct * (1 - pct) / n),
+         lower = pct - 1.96 * se,
+         upper = pct + 1.96 * se)
+
+p <- ggplot(fixed_by_year, aes(year, pct)) +
+  geom_ribbon(aes(ymin = lower, ymax = upper), fill = col_cat, alpha = 0.3) +
+  geom_line(linewidth = 1, colour = col_cat) +
+  geom_point(size = 2, colour = col_cat) +
   scale_x_continuous(breaks = year_breaks) +
   scale_y_continuous(labels = percent, limits = c(0, NA)) +
-  labs(title = "Fewer animals arrive already spayed or neutered",
-       subtitle = "Share of intakes already fixed at arrival",
-       x = NULL, y = NULL)
+  labs(title = "Animals already spayed or neutered at arrival, 2014-2024",
+       subtitle = "Share of intakes, with 95% confidence interval (shaded)",
+       x = NULL, y = NULL, caption = src_caption)
 
 save_plot_as_png(plot = p, file_name = "plot-06-fixed-on-arrival.png")
 ```
 
-![](/pages/project/figs/plot-06-fixed-on-arrival.png){width=80% fig-alt="Line chart of the share of intakes already spayed or neutered on arrival. It holds near 28 to 31 percent from 2014 to 2018, then falls to about 17 percent by 2024."}
+![](/pages/project/figs/plot-06-fixed-on-arrival.png){width=80% fig-alt="Line chart with a shaded 95% confidence band showing the share of animals already spayed or neutered at arrival, declining from 28% in 2014 to 17% in 2024."}
 
-**Breeds:** the exact label "Pit Bull Mix" fell from 1,374 to 337, but much of that drop comes from a **labeling change in 2019**, when the shelter stopped adding "Mix" to most breed labels.
+This chart shows the share of animals that arrived already spayed or neutered, which fell from 28% in 2014 to 17% in 2024. The shaded band is a 95% confidence interval and it is very narrow because thousands of animals arrive each year, so the downward trend is unlikely to be random noise. Fewer fixed animals arriving may mean more intakes of young animals and unaltered strays.
 
 ```{r, plot-07a-breed-labels}
 #| message: false
 #| warning: false
 #| include: false
 
-p <- intakes %>%
+mix_by_year <- intakes %>%
   filter(species %in% c("Cat", "Dog")) %>%
   group_by(year) %>%
   summarise(pct_mix = mean(str_detect(breed, "Mix|/"), na.rm = TRUE)) %>%
-  ggplot(aes(year, pct_mix)) +
-  geom_line(linewidth = 1, colour = "grey30") +
-  geom_point(size = 2.5, colour = "grey30") +
-  geom_vline(xintercept = 2018.5, linetype = "dashed", colour = "firebrick") +
+  mutate(period = if_else(year >= 2019, "2019 and later", "Before 2019"))
+
+p <- ggplot(mix_by_year, aes(year, pct_mix, colour = period)) +
+  geom_segment(aes(x = year, xend = year, y = 0, yend = pct_mix), linewidth = 1) +
+  geom_point(size = 4) +
+  scale_colour_manual(values = c("Before 2019" = "grey55",
+                                 "2019 and later" = col_accent)) +
   scale_x_continuous(breaks = year_breaks) +
   scale_y_continuous(labels = percent, limits = c(0, 1)) +
-  labs(title = "Breed labels changed in 2019",
-       subtitle = "Share of cat/dog breed labels containing \"Mix\" or \"/\"",
-       x = NULL, y = NULL)
+  labs(title = "Breed labels containing \"Mix\" or \"/\", 2014-2024",
+       subtitle = "Share of cat and dog breed labels",
+       x = NULL, y = NULL, colour = NULL, caption = src_caption)
 
 save_plot_as_png(plot = p, file_name = "plot-07a-breed-labels.png")
 ```
 
-![](/pages/project/figs/plot-07a-breed-labels.png){width=80% fig-alt="Line chart of the share of cat and dog breed labels that contain Mix or a slash. It stays near 95 percent from 2014 to 2018, then drops to about 55 percent in 2019 and about 30 percent by 2024. A dashed line marks the change."}
+![](/pages/project/figs/plot-07a-breed-labels.png){width=80% fig-alt="Lollipop chart of the share of cat and dog breed labels containing Mix or a slash each year, near 95% before 2019, about 55% in 2019, and sliding to about 30% by 2024."}
 
-Counting every label that contains the breed name, pit-bull-type dogs fell from 1,705 to 996 (−42%) and chihuahua-type dogs from 1,659 to 477 (−71%). The chihuahua decline is real; the pit bull decline is smaller than the raw labels suggest.
+Before 2019, about 95% of cat and dog breed labels contained the word "Mix" or a slash, which means a combined breed. In 2019 that share dropped to about 55%, and it kept sliding to about 30% by 2024. Mixed-breed animals didn't suddenly become rare in one year, so the 2019 drop is almost certainly a change in how staff recorded breeds.
 
 ```{r, plot-07b-breed-groups}
 #| message: false
 #| warning: false
 #| include: false
 
-p <- intakes %>%
+breeds <- intakes %>%
   filter(species == "Dog") %>%
   mutate(breed_group = case_when(
     str_detect(breed, "Pit Bull")        ~ "Pit Bull",
@@ -210,22 +251,22 @@ p <- intakes %>%
     str_detect(breed, "German Shepherd") ~ "German Shepherd"
   )) %>%
   filter(!is.na(breed_group)) %>%
-  count(year, breed_group) %>%
-  ggplot(aes(year, n, colour = breed_group)) +
-  geom_line(linewidth = 1) + geom_point(size = 2) +
-  scale_x_continuous(breaks = year_breaks) +
-  scale_y_continuous(labels = comma, limits = c(0, NA)) +
-  labs(title = "Chihuahua-type dogs fell sharply; pit-bull-type less so",
-       subtitle = "Dog intakes whose breed label contains each name (any mix)",
-       x = NULL, y = "Intakes", colour = NULL)
+  count(year, breed_group)
+
+p <- ggplot(breeds, aes(year, breed_group, fill = n)) +
+  geom_tile(colour = "white", linewidth = 0.6) +
+  scale_fill_viridis_c(option = "magma", direction = -1, labels = comma) +
+  scale_x_continuous(breaks = year_breaks, expand = c(0, 0)) +
+  labs(title = "Dog intakes by breed group, 2014-2024",
+       subtitle = "Counts any breed label containing the name (mixes included)",
+       x = NULL, y = NULL, fill = "Intakes", caption = src_caption)
 
 save_plot_as_png(plot = p, file_name = "plot-07b-breed-groups.png")
 ```
 
-![](/pages/project/figs/plot-07b-breed-groups.png){width=80% fig-alt="Line chart of yearly dog intakes for four breed groups, counting any label containing the breed name. Chihuahua-type dogs fall from about 1,650 to under 500. Pit-bull-type dogs fall from about 1,700 to about 1,000. Labrador and German Shepherd types also decline after 2019."}
+![](/pages/project/figs/plot-07b-breed-groups.png){width=80% fig-alt="Heatmap of yearly dog intake counts for four breed groups: Pit Bull, Chihuahua, Labrador and German Shepherd."}
 
-**Color:** this plot describes what's typical rather than change. Black is the most common color for dogs. For cats, brown (mostly brown tabby) narrowly beats black.
-
+This heatmap counts dog intakes each year for four common breed groups, where darker cells mean more dogs. Any breed label containing the group name is counted, including mixes. Pit Bulls and Labradors were the two largest groups for most of the decade, and Labradors hit the darkest cell on the chart in 2019. Chihuahuas fell the most, from nearly as dark as Pit Bulls in 2014 to one of the lightest rows by 2023. Every row gets lighter after 2019, with the biggest drop in 2020, which matches the overall fall in dog intakes. Because of the 2019 labeling change, I would be careful reading small jumps right around that year.
 ```{r, plot-08-colors}
 #| message: false
 #| warning: false
@@ -244,42 +285,50 @@ p <- intakes %>%
   scale_y_discrete(labels = function(x) sub("___.*", "", x)) +
   scale_fill_manual(values = pal_species) +
   scale_x_continuous(labels = comma, breaks = c(0, 10000, 20000)) +
-  labs(title = "Black dogs and brown (tabby) cats are most common",
-       subtitle = "Primary coat color, 2014-2024 combined (top 6)",
-       x = "Intakes", y = NULL)
+  labs(title = "Most common primary coat colors, 2014-2024",
+       subtitle = "Top 6 colors for cats and dogs, all years combined",
+       x = "Intakes", y = NULL, caption = src_caption)
 
 save_plot_as_png(plot = p, file_name = "plot-08-colors.png")
 ```
 
-![](/pages/project/figs/plot-08-colors.png){width=80% fig-alt="Two horizontal bar charts of the six most common primary coat colors from 2014 to 2024. For cats, brown narrowly leads black, followed by blue, orange, white, and tortie. For dogs, black leads, followed by brown, white, tan, blue, and red."}
+![](/pages/project/figs/plot-08-colors.png){width=80% fig-alt="Two horizontal bar charts, one for cats and one for dogs, showing the six most common primary coat colors across all years."}
 
-## C. Why and where they arrive
+These bar charts show the six most common primary coat colors for cats and for dogs, with all years combined. For cats, brown and black are almost tied at roughly 15,000 to 16,000 each, and blue (the shelter term for gray) is a distant third at about 8,500. Dogs are led by black at about 24,000, well ahead of brown and white at around 16,000 to 17,000 each. Since this combines the whole decade, it doesn't show change over time.
 
-**Reason:** strays stay steady at about **70%**. "Abandoned" appears as a category in 2020 (3.4% by 2024), and euthanasia requests disappeared (0.6% → 0%).
+## Why and where they arrive
 
 ```{r, plot-03-intake-type}
 #| message: false
 #| warning: false
 #| include: false
 
+# grays for long-standing types; color for the categories that appeared or vanished
+pal_intake <- c("Stray"              = "grey75",
+                "Owner Surrender"    = "grey55",
+                "Public Assist"      = "grey85",
+                "Wildlife"           = "grey40",
+                "Abandoned"          = col_accent,
+                "Euthanasia Request" = col_accent2)
+
 p <- intakes %>%
+  mutate(intake_type = fct_relevel(intake_type, names(pal_intake))) %>%
   share_by_year(intake_type) %>%
-  mutate(intake_type = fct_reorder(intake_type, share, .desc = TRUE)) %>%
   ggplot(aes(year, share, fill = intake_type)) +
-  geom_col(width = 0.8) +
-  scale_fill_brewer(palette = "Set2") +
-  scale_x_continuous(breaks = year_breaks) +
-  scale_y_continuous(labels = percent) +
-  labs(title = "Strays steady at ~70%; \"Abandoned\" appears in 2020",
-       subtitle = "Share of intakes by intake type",
-       x = NULL, y = NULL, fill = NULL)
+  geom_area(colour = "white", linewidth = 0.2) +
+  scale_fill_manual(values = pal_intake) +
+  scale_x_continuous(breaks = year_breaks, expand = c(0, 0)) +
+  scale_y_continuous(labels = percent, expand = c(0, 0)) +
+  guides(fill = guide_legend(nrow = 2)) +
+  labs(title = "Share of intakes by intake type, 2014-2024",
+       x = NULL, y = NULL, fill = NULL, caption = src_caption)
 
 save_plot_as_png(plot = p, file_name = "plot-03-intake-type.png")
 ```
 
-![](/pages/project/figs/plot-03-intake-type.png){width=80% fig-alt="Stacked bar chart of the share of intakes by intake type each year. Strays make up about 70 percent every year, owner surrenders about 18 percent, with smaller shares for public assist and wildlife. An abandoned category appears from 2020, and euthanasia requests disappear."}
+![](/pages/project/figs/plot-03-intake-type.png){width=80% fig-alt="Stacked area chart of the share of intakes by intake type each year, with orange and blue marking categories that appear or disappear over time."}
 
-**Condition:** new labels such as Neonatal and Medical appear after 2019. "Nursing" disappears after 2021 just as "Neonatal" rises, so part of this is relabeling rather than a real change in the animals.
+Each band is a type of intake, shown as a share of all intakes each year. Strays are the largest group by far, at about 70% in both 2014 and 2024. Owner surrenders come next at around 18%. They rose to about a quarter of intakes from 2020 to 2022 and then fell back. The two colored bands are labels that weren't used for the whole period. "Abandoned" first appears in 2020 and grows to about 3-4% by 2024, while "Euthanasia Request" is a thin sliver in 2014 that is gone within a couple of years. Bands that start or stop like that probably come from changes in how the shelter classifies intakes.
 
 ```{r, plot-04-condition}
 #| message: false
@@ -287,81 +336,101 @@ save_plot_as_png(plot = p, file_name = "plot-03-intake-type.png")
 #| include: false
 
 p <- intakes %>%
-  mutate(condition = fct_lump_n(intake_condition, n = 6)) %>%
+  mutate(condition = fct_lump_n(intake_condition, n = 8)) %>%
   share_by_year(condition) %>%
   filter(condition != "Normal") %>%
-  ggplot(aes(year, share, colour = condition)) +
-  geom_line(linewidth = 1) + geom_point(size = 2) +
-  geom_vline(xintercept = 2018.5, linetype = "dashed", colour = "grey50") +
-  scale_x_continuous(breaks = year_breaks) +
-  scale_y_continuous(labels = percent, limits = c(0, NA)) +
-  labs(title = "\"Nursing\" label replaced by \"Neonatal\" after 2021",
-       subtitle = "Share of intakes by condition (\"Normal\" not shown)",
-       x = NULL, y = NULL, colour = NULL)
+  mutate(condition = fct_reorder(condition, share, .fun = sum),
+         share     = na_if(share, 0)) %>%   # gray = label not used that year
+  ggplot(aes(year, condition, fill = share)) +
+  geom_tile(colour = "white", linewidth = 0.6) +
+  scale_fill_viridis_c(direction = -1, labels = percent, na.value = "grey92") +
+  scale_x_continuous(breaks = year_breaks, expand = c(0, 0)) +
+  labs(title = "Intake condition labels by year, 2014-2024",
+       subtitle = "Share of intakes (\"Normal\" not shown; gray = label not used)",
+       x = NULL, y = NULL, fill = "Share", caption = src_caption)
 
 save_plot_as_png(plot = p, file_name = "plot-04-condition.png")
 ```
 
-![](/pages/project/figs/plot-04-condition.png){width=80% fig-alt="Line chart of the share of intakes by condition, not counting Normal. Injured and Sick rise after 2019. Nursing runs from 2014 and ends after 2021, while Neonatal starts in 2020 and climbs to about 5 percent by 2024. Medical appears after 2019."}
+![](/pages/project/figs/plot-04-condition.png){width=80% fig-alt="Heatmap of how often each intake condition label was used each year; gray cells mark years a label was not used."}
 
-**Location:** unincorporated Travis County grew from **7% to 18%** of intakes, while other cities dropped from **8% to 2%**. This likely reflects suburban growth and changes in which areas the shelter serves.
-
+Staff record the condition of every animal at intake, and this heatmap shows how often each label was used each year, with "Normal" left out. Gray means the label was not used that year. "Injured" and "Sick" are the most common labels, and both get darker from 2020 on, with injured animals going from about 5% of intakes to 8% or more. Part of that may come from the smaller total, since the same number of injured animals is a bigger share of fewer intakes. "Neonatal" first appears in 2020, overlaps with "Nursing" for two years, and then "Nursing" disappears after 2021. That looks like the same category under a new name.
 ```{r, plot-10-location}
 #| message: false
 #| warning: false
 #| include: false
 
-p <- intakes %>%
+loc <- intakes %>%
   share_by_year(area) %>%
-  filter(area != "City of Austin") %>%
-  ggplot(aes(year, share, colour = area)) +
-  geom_line(linewidth = 1) + geom_point(size = 2) +
-  scale_x_continuous(breaks = year_breaks) +
-  scale_y_continuous(labels = percent, limits = c(0, NA)) +
-  labs(title = "Unincorporated Travis County's share more than doubled",
-       subtitle = "Share of intakes found outside the City of Austin",
-       x = NULL, y = NULL, colour = NULL)
+  filter(year %in% c(2014, 2024))
+
+loc_wide <- loc %>%
+  select(-n) %>%
+  pivot_wider(names_from = year, values_from = share, names_prefix = "y")
+
+p <- ggplot() +
+  geom_segment(data = loc_wide,
+               aes(x = y2014, xend = y2024, y = area, yend = area),
+               colour = "grey85", linewidth = 2.5) +
+  geom_point(data = loc, aes(x = share, y = area, colour = factor(year)), size = 5) +
+  geom_text(data = loc,
+            aes(x = share, y = area, label = percent(share, accuracy = 1),
+                colour = factor(year)),
+            vjust = -1.4, size = 3.5, show.legend = FALSE) +
+  scale_colour_manual(values = pal_years) +
+  scale_x_continuous(labels = percent, limits = c(0, 1)) +
+  labs(title = "Where animals were found, 2014 vs 2024",
+       subtitle = "Share of intakes by area",
+       x = NULL, y = NULL, colour = NULL, caption = src_caption)
 
 save_plot_as_png(plot = p, file_name = "plot-10-location.png")
 ```
 
-![](/pages/project/figs/plot-10-location.png){width=80% fig-alt="Line chart of the share of intakes found outside the City of Austin. Unincorporated Travis County rises from about 7 percent in 2014 to a peak near 21 percent in 2023 and about 18 percent in 2024. Other cities fall from about 8 percent to about 2 percent."}
+![](/pages/project/figs/plot-10-location.png){width=80% fig-alt="Dumbbell chart of the share of intakes from the City of Austin, unincorporated Travis County and other cities in 2014 and 2024; Travis County rises from 7% to 17%."}
 
-## D. Patterns within the year
+This chart compares where animals were found in 2014 and 2024. The share from unincorporated Travis County more than doubled, from 7% to 17%, so the shelter is handling more animals from outside the city limits. Over the same period the City of Austin's share dipped from 85% to 81%, and other cities fell from 8% to 2%.
 
-Cat intakes nearly triple from winter (about **250–290 a month** in January and February) to May (about **810**). This is "kitten season." Dogs stay flat at about **640–720 a month**. Seasonal litters help explain why the shift toward cats also shows up as a shift toward younger animals.
+## Patterns within the year
 
 ```{r, plot-09-kitten-season}
 #| message: false
 #| warning: false
 #| include: false
 
-n_years <- n_distinct(intakes$year)
-
-p <- intakes %>%
+# one value per species per month per year, so each box shows
+# the spread across the 11 years
+monthly <- intakes %>%
   filter(species %in% c("Cat", "Dog")) %>%
-  count(species, month) %>%
-  mutate(avg = round(n / n_years)) %>%
-  ggplot(aes(month, avg, colour = species, group = species)) +
-  geom_line(linewidth = 1) + geom_point(size = 2) +
-  scale_colour_manual(values = pal_species) +
+  count(year, month, species)
+
+p <- ggplot(monthly, aes(month, n, fill = species)) +
+  geom_boxplot(width = 0.7, outlier.size = 1,
+               position = position_dodge(width = 0.8)) +
+  scale_fill_manual(values = pal_species) +
   scale_y_continuous(labels = comma, limits = c(0, NA)) +
-  labs(title = "Kitten season: cat intakes nearly triple by May",
-       subtitle = "Average intakes per month, 2014-2024",
-       x = NULL, y = "Average intakes", colour = NULL)
+  labs(title = "Monthly cat and dog intakes, 2014-2024",
+       subtitle = "Each box shows the spread of that month's intakes across 11 years",
+       x = NULL, y = "Intakes per month", fill = NULL, caption = src_caption)
 
 save_plot_as_png(plot = p, file_name = "plot-09-kitten-season.png")
 ```
 
-![](/pages/project/figs/plot-09-kitten-season.png){width=80% fig-alt="Line chart of average monthly intakes for cats and dogs from 2014 to 2024. Dogs stay between about 640 and 720 per month all year. Cats rise from about 250 in February to a peak of about 810 in May, then fall back to about 310 by December."}
+![](/pages/project/figs/plot-09-kitten-season.png){width=80% fig-alt="Box plots of monthly cat and dog intakes across 11 years, with cat intakes peaking in late spring."}
 
-## Conclusion
+Each box shows how many cats or dogs arrived in a given month, across the 11 years of data. Cat intakes rise sharply in spring and early summer. May is the peak, with close to 900 cats in a typical year, about three times as many as in January or February. Dog intakes stay much flatter through the year. That means the shelter needs a lot more room and foster help for cats in spring than in winter.
 
-In 2014, Austin's shelter mostly took in adult dogs, especially chihuahua and pit bull mixes. By 2024 the mix had shifted toward cats and very young animals, driven by a halving of dog intakes and a strong spring kitten season. More animals now come from unincorporated Travis County, and a new "abandoned" category has appeared, while euthanasia requests have disappeared. Some apparent changes, like the breed and "neonatal" counts, partly reflect changes in how the shelter labels animals, so they should be read with care.
+## Summary
+Between 2014 and 2024 the animals entering Austin's shelter changed in several connected ways. Total intakes fell by about 37%, and most of that drop came from dogs, which about halved while cat intakes held fairly steady. As a result, cats outnumbered dogs for the first time in 2023. The animals also got younger, with under-1-year-olds becoming the majority of intakes, and fewer arrived already spayed or neutered. More animals came from unincorporated Travis County, up from 7% to 17%, and cat intakes still surge each spring, to close to 900 in a typical May. Some apparent changes come from how the data was recorded. The share of "Mix" breed labels fell from about 95% to 55% in 2019 alone, and "Nursing" was renamed "Neonatal." Overall, the shelter's work has shifted toward younger animals, especially kittens, and toward animals from outside the city limits.
 
-## AI Assistance
+## References
 
-- **Tool used:** CHATGPT
-- **Chat link:** [My chat](https://chatgpt.com/share/6b0d177d-e3ac-83e8-a774-9d73fc83a5ee)
-- **How I used it:** checked the numbers in my outline against the dataset; got R code for the plots; found two labeling changes in the data (breed "Mix" labels in 2019, and "Nursing" → "Neonatal"); corrected my outline (cats first outnumbered dogs in 2023, and brown tabby narrowly leads black for cats); fixed overlapping axis labels and plot ordering.
-- **Time to complete:** about 13 hours
+- City of Austin. *Austin Animal Center Intakes* [data set]. City of Austin Open Data Portal. [https://data.austintexas.gov/Health-and-Community-Services/Austin-Animal-Center-Intakes/pyqf-r2dc/about_data]. Downloaded October 17, 2026.
+- Okabe, M., & Ito, K. (2008). *Color Universal Design (CUD): How to make figures and presentations that are friendly to colorblind people.* (Source of the colorblind-safe palette.)
+- Garnier, S., et al. *viridis / viridisLite: Colorblind-friendly color maps for R.* (Heatmap color scales.)
+- Wickham, H. (2016). *ggplot2: Elegant Graphics for Data Analysis.* Springer.
+
+
+## Integrity Disclosure
+
+I used Chat GPT to help write the code for each of the plots including the data-cleaning script, the conversion of the raw data to an .Rds file. I chose the research question and the dataset. I ran the code and checked the plots and the numbers against the data. I analyzed, reviewed, and edited the text before publishing it. The analysis, the data and the final page are my responsibility.
+

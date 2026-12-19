@@ -1,20 +1,5 @@
 ---
-title: "This is my now.qmd page title"
+title: "Now"
 ---
 
-This is a Quarto website.
-
-## This is a header
-
-With content ... 
-
-### And a sub-header 
-
-And more content ... 
-
-
-[My Now page](now.qmd)
-
-[My Project page](pages/project/index.qmd)
-
-[Go back home](index.qmd)
+I'm a senior at Claremont McKenna College, studying economics with a minor in data science. Right now I'm working on my senior thesis, which looks at whether international NBA players are undervalued relative to domestic players, and finishing my data visualization project on Austin's animal shelter.

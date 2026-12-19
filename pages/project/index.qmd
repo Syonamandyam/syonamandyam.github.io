@@ -14,9 +14,10 @@ This project uses the **Austin Animal Center Intakes** dataset from the City of 
 
 - **Fewer animals overall:** total intakes fell from about 18,700 in 2014 to about 11,800 in 2024.
 - **Cats overtook dogs:** cats went from 37% to 51% of intakes, mostly because dog intakes halved.
-- **Younger animals:** more than half of intakes are now under 1 year old, driven by a spring "kitten season."
-- **Where and why:** more animals now come from unincorporated Travis County, a new "abandoned" category appeared, and euthanasia requests disappeared.
-- **Labeling changes:** some apparent shifts, like breed and "neonatal" counts, partly reflect changes in how the shelter records animals.
+- **Younger animals:** more than half of intakes are now under 1 year old, driven by a growing share of cats.
+- **Where:** more animals now come from unincorporated Travis County.
+
+- **Labeling changes:** some apparent shifts, like breed, "neonatal" counts, a new "abandoned" category, and euthanasia requests, partly reflect changes in how the shelter records animals.
 
 ## Full analysis
 

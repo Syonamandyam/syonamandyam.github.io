@@ -1,6 +1,8 @@
 # =============================================================================
 # Data cleaning: Austin Animal Center Intakes
-# Reads the raw CSV, cleans it, and writes a cleaned .Rds for page01.qmd
+# Input:  pages/project/data/austin_intakes.Rds (raw data, created by
+#         src/data/convert_raw_csv_to_rds.R)
+# Output: pages/project/data/cleaned/intakes_cleaned.Rds
 # =============================================================================
 
 library(here)
@@ -8,8 +10,7 @@ library(tidyverse)
 library(lubridate)
 
 # Read raw data -----------------------------------------------------------------
-raw <- read_csv(here("pages", "project", "data", "austin_intakes.csv"),
-                show_col_types = FALSE)
+raw <- readRDS(here("pages", "project", "data", "austin_intakes.Rds"))
 
 # Clean -------------------------------------------------------------------------
 intakes <- raw %>%
